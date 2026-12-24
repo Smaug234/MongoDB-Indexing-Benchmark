@@ -1,0 +1,4 @@
+Strategy,Index,Execution_Plan,Documents_Examined,Documents_Returned,Average_Time_ms,Minimum_Time_ms,Maximum_Time_ms
+No Index,None,COLLSCAN,21349,144,18.823,15.6511,22.4098
+Single-field,year_1,IXSCAN + FETCH,372,144,2.2522,1.7014,2.971
+Compound,year_1 + imdb.rating_1,IXSCAN + FETCH,144,144,1.2211,0.895,1.6589
