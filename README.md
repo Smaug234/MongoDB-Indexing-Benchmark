@@ -1,5 +1,3 @@
-
-
 # Indexing Strategies and Query Optimization in MongoDB
 
 ## 1. Project Overview
@@ -166,27 +164,9 @@ The extended experiment records the following metrics:
 
 CPU measurements are collected separately from the short latency measurements. Write overhead is measured by inserting a batch of 5,000 documents and then deleting that batch. The recorded insertion time measures the insert operation.
 
-## 6. Experimental Results and Output Files
+## 6. Repository Structure
 
-The benchmark scripts generate CSV files and graphs for quantitative analysis.
-
-| File | Description |
-|---|---|
-| `results/benchmark_results.csv` | Results of the initial three-strategy experiment |
-| `results/raw_times.csv` | Individual latency measurements from the extended experiment |
-| `results/summary.csv` | Aggregated latency, execution statistics, and CPU results |
-| `results/overhead.csv` | Insertion time, write CPU measurements, and index storage size |
-| `results/cpu_results.csv` | CPU utilization measurements for query workloads |
-| `environment.txt` | Software versions, operating system, and benchmark parameters |
-| `graphs/fig_scalability.png` | Query latency across different collection sizes |
-| `graphs/fig_selectivity.png` | Query latency comparison across query patterns |
-| `graphs/fig_cpu.png` | CPU utilization comparison across index configurations |
-
-The CSV files contain the numerical measurements used for the Results and Discussion section. The graphs provide visual comparisons of the measured performance.
-
-## 7. Repository Structure
-
-The repository is organized into separate folders for scripts, experimental results, graphs, and screenshots.
+The repository is organized into separate folders for Python scripts, experimental results, graphs, and screenshots.
 
 ```text
 MongoDB-Indexing-Benchmark/
@@ -204,7 +184,6 @@ MongoDB-Indexing-Benchmark/
 │   └── cpu_results.csv
 │
 ├── screenshots/
-│   └── Screenshots of implementation and execution
 │
 ├── scripts/
 │   ├── No_Index.py
@@ -221,14 +200,48 @@ MongoDB-Indexing-Benchmark/
 └── README.md
 ```
 
-## 8. Installation and Execution
+### 6.1 Python Scripts
 
-### 8.1 Prerequisites
+The `scripts/` directory contains the Python files used to prepare the database, inspect the dataset, and execute the experiments.
+
+| Script | Description |
+|---|---|
+| `test_connection.py` | Tests the connection to the local MongoDB server and checks database availability. |
+| `inspect_database.py` | Inspects the database and its collections. |
+| `check_fields.py` | Checks the relevant fields in the dataset before running the benchmarks. |
+| `create_benchmark_collection.py` | Creates the separate `movies_benchmark` collection for the initial experiment. |
+| `check_benchmark_collection.py` | Verifies the benchmark collection and its indexes. |
+| `No_Index.py` | Executes the initial benchmark without additional indexes. |
+| `Single_Field_Index.py` | Executes the initial benchmark using a single-field index on `year`. |
+| `Compound_Index.py` | Executes the initial benchmark using a compound index on `year` and `imdb.rating`. |
+| `benchmark_extended.py` | Runs the extended experiment, including scalability, selectivity, ablation comparisons, CPU utilization, and index overhead measurements. |
+
+### 6.2 Output Files
+
+The benchmark scripts generate CSV files and graphs for quantitative analysis.
+
+| File | Description |
+|---|---|
+| `results/benchmark_results.csv` | Results of the initial three-strategy experiment. |
+| `results/raw_times.csv` | Individual latency measurements from the extended experiment. |
+| `results/summary.csv` | Aggregated latency, execution statistics, and CPU results. |
+| `results/overhead.csv` | Insertion time, write CPU measurements, and index storage size. |
+| `results/cpu_results.csv` | CPU utilization measurements for query workloads. |
+| `environment.txt` | Software versions, operating system, and benchmark parameters. |
+| `graphs/fig_scalability.png` | Query latency across different collection sizes. |
+| `graphs/fig_selectivity.png` | Query latency comparison across query patterns. |
+| `graphs/fig_cpu.png` | CPU utilization comparison across index configurations. |
+
+The CSV files contain the numerical measurements used for the Results and Discussion section. The graphs provide visual comparisons of the measured performance.
+
+## 7. Installation and Execution
+
+### 7.1 Prerequisites
 
 Install:
 
 - MongoDB Community Server
-- Python 3
+- Python 3.13.2
 - MongoDB Database Tools
 
 Install the required Python dependencies:
@@ -243,7 +256,7 @@ Start the local MongoDB server and verify that it is accessible at:
 mongodb://localhost:27017
 ```
 
-### 8.2 Restore the Dataset
+### 7.2 Restore the Dataset
 
 Download `sampledata.archive` using the link in Section 3.
 
@@ -253,7 +266,7 @@ Restore the archive:
 mongorestore --uri="mongodb://localhost:27017" --archive=sampledata.archive
 ```
 
-### 8.3 Prepare the Initial Benchmark Collection
+### 7.3 Prepare the Initial Benchmark Collection
 
 Create the separate `movies_benchmark` collection:
 
@@ -269,7 +282,7 @@ python scripts/check_benchmark_collection.py
 
 The expected collection size is 21,349 documents.
 
-### 8.4 Run the Initial Experiment
+### 7.4 Run the Initial Experiment
 
 Execute each script separately:
 
@@ -279,7 +292,7 @@ python scripts/Single_Field_Index.py
 python scripts/Compound_Index.py
 ```
 
-### 8.5 Run the Extended Experiment
+### 7.5 Run the Extended Experiment
 
 Execute:
 
@@ -287,11 +300,11 @@ Execute:
 python scripts/benchmark_extended.py
 ```
 
-The script creates and uses the experimental collections in `bench_ext` and generates the extended benchmark output files listed in Section 6.
+The script creates and uses the experimental collections in `bench_ext` and generates the extended benchmark output files listed in Section 6.2.
 
 **Note:** Running the extended benchmark rebuilds its `movies_x1`, `movies_x5`, and `movies_x10` collections. It does not modify `sample_mflix.movies` or the initial `movies_benchmark` collection.
 
-## 9. Reproducibility and Limitations
+## 8. Reproducibility and Limitations
 
 The experiments were conducted on a local MongoDB server. Query execution times may vary depending on hardware, cache state, and background system activity.
 
