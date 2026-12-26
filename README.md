@@ -1,3 +1,5 @@
+
+
 # Indexing Strategies and Query Optimization in MongoDB
 
 ## 1. Project Overview
@@ -92,7 +94,7 @@ Query duration was measured in milliseconds using Python's `time.perf_counter()`
 
 ## 5. Extended Experiment
 
-The extended benchmark is implemented in `benchmark_extended.py`. It uses the separate `bench_ext` database and does not modify the original dataset or the initial `movies_benchmark` collection.
+The extended benchmark is implemented in `scripts/benchmark_extended.py`. It uses the separate `bench_ext` database and does not modify the original dataset or the initial `movies_benchmark` collection.
 
 ### 5.1 Indexing Configurations
 
@@ -170,41 +172,54 @@ The benchmark scripts generate CSV files and graphs for quantitative analysis.
 
 | File | Description |
 |---|---|
-| `benchmark_results.csv` | Results of the initial three-strategy experiment |
-| `raw_times.csv` | Individual latency measurements from the extended experiment |
-| `summary.csv` | Aggregated latency, execution statistics, and CPU results |
-| `overhead.csv` | Insertion time, write CPU measurements, and index storage size |
-| `cpu_results.csv` | CPU utilization measurements for query workloads |
+| `results/benchmark_results.csv` | Results of the initial three-strategy experiment |
+| `results/raw_times.csv` | Individual latency measurements from the extended experiment |
+| `results/summary.csv` | Aggregated latency, execution statistics, and CPU results |
+| `results/overhead.csv` | Insertion time, write CPU measurements, and index storage size |
+| `results/cpu_results.csv` | CPU utilization measurements for query workloads |
 | `environment.txt` | Software versions, operating system, and benchmark parameters |
-| `fig_scalability.png` | Query latency across different collection sizes |
-| `fig_selectivity.png` | Query latency comparison across query patterns |
-| `fig_cpu.png` | CPU utilization comparison across index configurations |
+| `graphs/fig_scalability.png` | Query latency across different collection sizes |
+| `graphs/fig_selectivity.png` | Query latency comparison across query patterns |
+| `graphs/fig_cpu.png` | CPU utilization comparison across index configurations |
 
 The CSV files contain the numerical measurements used for the Results and Discussion section. The graphs provide visual comparisons of the measured performance.
 
 ## 7. Repository Structure
 
-| File / Folder | Description |
-|---|---|
-| `No_Index.py` | Initial No Index benchmark |
-| `Single_Field_Index.py` | Initial Single-field Index benchmark |
-| `Compound_Index.py` | Initial Compound Index benchmark |
-| `benchmark_extended.py` | Extended benchmark implementation |
-| `create_benchmark_collection.py` | Creates the initial experimental collection |
-| `check_benchmark_collection.py` | Checks the initial collection and its indexes |
-| `inspect_database.py` | Inspects the original database |
-| `check_fields.py` | Checks relevant dataset fields |
-| `test_connection.py` | Tests the MongoDB connection |
-| `benchmark_results.csv` | Initial experiment results |
-| `raw_times.csv` | Extended experiment raw measurements |
-| `summary.csv` | Extended experiment summary |
-| `overhead.csv` | Index and write overhead measurements |
-| `cpu_results.csv` | CPU measurements |
-| `environment.txt` | Experiment environment and parameters |
-| `fig_scalability.png` | Scalability graph |
-| `fig_selectivity.png` | Selectivity graph |
-| `fig_cpu.png` | CPU utilization graph |
-| `screenshots/` | Screenshots of implementation and execution |
+The repository is organized into separate folders for scripts, experimental results, graphs, and screenshots.
+
+```text
+MongoDB-Indexing-Benchmark/
+│
+├── graphs/
+│   ├── fig_cpu.png
+│   ├── fig_scalability.png
+│   └── fig_selectivity.png
+│
+├── results/
+│   ├── benchmark_results.csv
+│   ├── raw_times.csv
+│   ├── summary.csv
+│   ├── overhead.csv
+│   └── cpu_results.csv
+│
+├── screenshots/
+│   └── Screenshots of implementation and execution
+│
+├── scripts/
+│   ├── No_Index.py
+│   ├── Single_Field_Index.py
+│   ├── Compound_Index.py
+│   ├── benchmark_extended.py
+│   ├── create_benchmark_collection.py
+│   ├── check_benchmark_collection.py
+│   ├── inspect_database.py
+│   ├── check_fields.py
+│   └── test_connection.py
+│
+├── environment.txt
+└── README.md
+```
 
 ## 8. Installation and Execution
 
@@ -243,13 +258,13 @@ mongorestore --uri="mongodb://localhost:27017" --archive=sampledata.archive
 Create the separate `movies_benchmark` collection:
 
 ```bash
-python create_benchmark_collection.py
+python scripts/create_benchmark_collection.py
 ```
 
 Verify the collection:
 
 ```bash
-python check_benchmark_collection.py
+python scripts/check_benchmark_collection.py
 ```
 
 The expected collection size is 21,349 documents.
@@ -259,9 +274,9 @@ The expected collection size is 21,349 documents.
 Execute each script separately:
 
 ```bash
-python No_Index.py
-python Single_Field_Index.py
-python Compound_Index.py
+python scripts/No_Index.py
+python scripts/Single_Field_Index.py
+python scripts/Compound_Index.py
 ```
 
 ### 8.5 Run the Extended Experiment
@@ -269,7 +284,7 @@ python Compound_Index.py
 Execute:
 
 ```bash
-python benchmark_extended.py
+python scripts/benchmark_extended.py
 ```
 
 The script creates and uses the experimental collections in `bench_ext` and generates the extended benchmark output files listed in Section 6.
@@ -287,3 +302,4 @@ Latency measurements are performed through PyMongo and include result retrieval.
 CPU measurements are collected separately during sustained workloads. Write overhead measurements cover insertion time and index storage size; deletion is performed to clean up the inserted batch.
 
 The recorded environment and benchmark parameters are provided in `environment.txt` to support reproducibility.
+
