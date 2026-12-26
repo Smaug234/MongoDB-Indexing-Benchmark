@@ -1,0 +1,11 @@
+OS: Windows-11-10.0.26300-SP0
+Python: 3.13.2
+PyMongo: 4.20.3
+MongoDB: 9.0.9
+Source documents: 21349
+Scales: [1, 5, 10]
+Rounds: 3
+Warm-up runs: 5
+Measured runs: 10
+CPU sample duration: 2.0 seconds
+CPU sample interval: 0.1 seconds
